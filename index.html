@@ -9,29 +9,1141 @@
 </head>
 <body>
 <tw-story><noscript><tw-noscript>JavaScript needs to be enabled to play More Than The Game.</tw-noscript></noscript></tw-story>
-<tw-storydata name="More Than The Game" startnode="1" creator="Twine" creator-version="2.12.1" format="Harlowe" format-version="3.3.9" ifid="A39BCE5B-A509-4390-89F4-9413C9FAFCC4" options="" tags="" zoom="0.6" hidden><style role="stylesheet" id="twine-user-stylesheet" type="text/twine-css">html, body {
-  background-color: #f5f1e8 !important;
-  color: #222222 !important;
+<tw-storydata name="More Than The Game" startnode="1" creator="Twine" creator-version="2.12.1" format="Harlowe" format-version="3.3.9" ifid="A39BCE5B-A509-4390-89F4-9413C9FAFCC4" options="" tags="" zoom="0.6" hidden><style role="stylesheet" id="twine-user-stylesheet" type="text/twine-css">
+/* =====================================
+   MORE THAN THE GAME
+   FADED CAROLINA JOURNAL
+   ===================================== */
+
+
+/* COLOR PALETTE */
+
+:root {
+    --paper: #aebdc5;
+    --ink: #263c4b;
+    --accent: #854f50;
+    --link: #702b3b;
+    --link-hover: #501b29;
+    --action: #254d35;
+    --action-hover: #173523;
+    --cream: #e8dfcb;
+    --rose: #c3a2a0;
+    --pale-blue: #d1d8df;
+    --sage: #c3c6b6;
+    --gold: #d6bb8e;
 }
 
-twine-passage {
-  color: #222222 !important;
+
+/* =====================================
+   AGED JOURNAL BACKGROUND
+   ===================================== */
+
+tw-story {
+    background-color: var(--paper);
+
+    background-image:
+        radial-gradient(
+            ellipse at center,
+            rgba(255,255,255,0.15),
+            rgba(38,60,75,0.20)
+        ),
+        repeating-linear-gradient(
+            0deg,
+            transparent 0px,
+            transparent 31px,
+            rgba(38,60,75,0.09) 32px,
+            transparent 33px
+        );
+
+    color: var(--ink);
+    font-family: Georgia, serif;
+    font-size: 19px;
+    line-height: 1.9;
+    padding: 6vh 7vw;
+    min-height: 100vh;
+    box-sizing: border-box;
 }
 
-twine-link {
-  color: #276b49 !important;
-  font-weight: bold;
-  cursor: pointer;
+
+/* JOURNAL PAGE LAYOUT */
+
+tw-passage {
+    max-width: 720px;
+    margin: 0 auto;
+    animation: turnPage 0.8s ease;
+}
+
+
+/* =====================================
+   VINTAGE PHOTOGRAPHS
+   ===================================== */
+
+tw-passage img {
+    display: block;
+    width: 85%;
+    max-width: 550px;
+    height: auto;
+    margin: 30px auto;
+    padding: 8px 8px 22px;
+    background: var(--cream);
+    border: 1px solid #a69e8d;
+    border-radius: 0;
+    box-sizing: border-box;
+    box-shadow: 4px 6px 10px rgba(38,60,75,0.28);
+    transform: rotate(-2deg);
+    transition: transform 0.4s ease;
+}
+
+tw-passage img:hover {
+    transform: rotate(0deg);
+}
+
+
+/* =====================================
+   JOURNAL HEADINGS
+   ===================================== */
+
+h1, h2, h3 {
+    font-family: "Courier New", monospace;
+    color: var(--ink);
+    line-height: 1.3;
+    letter-spacing: 2px;
+}
+
+h1 {
+    font-size: 38px;
+    border-bottom: 2px solid var(--accent);
+    padding-bottom: 12px;
+    margin-bottom: 25px;
+}
+
+h2 {
+    font-size: 28px;
+}
+
+
+/* =====================================
+   INTERACTIVE TEXT — BURGUNDY
+   ===================================== */
+
+tw-link,
+tw-link.visited,
+.enchantment-link {
+    color: var(--link);
+    font-weight: bold;
+    text-decoration: underline;
+    text-decoration-style: dashed;
+    text-underline-offset: 5px;
+    cursor: pointer;
+
+    transition:
+        color 0.3s ease,
+        background-color 0.3s ease;
+}
+
+tw-link:hover,
+.enchantment-link:hover,
+tw-link:focus-visible,
+.enchantment-link:focus-visible {
+    color: var(--link-hover);
+    background-color: rgba(232,223,203,0.55);
+    text-decoration-style: solid;
+}
+
+tw-link:focus-visible,
+.enchantment-link:focus-visible {
+    outline: 2px solid var(--link);
+    outline-offset: 4px;
+}
+
+
+/* =====================================
+   POSITIVE ACTION LINKS — FOREST GREEN
+   ===================================== */
+
+.action-link tw-link,
+.action-link tw-link.visited,
+.action-link .enchantment-link {
+    color: var(--action);
+    font-weight: bold;
+    text-decoration: underline;
+    text-decoration-style: solid;
+    text-underline-offset: 5px;
+    cursor: pointer;
+
+    transition:
+        color 0.3s ease,
+        background-color 0.3s ease;
+}
+
+.action-link tw-link:hover,
+.action-link .enchantment-link:hover,
+.action-link tw-link:focus-visible,
+.action-link .enchantment-link:focus-visible {
+    color: var(--action-hover);
+    background-color: rgba(195,198,182,0.7);
+    text-decoration-style: solid;
+}
+
+.action-link tw-link:focus-visible,
+.action-link .enchantment-link:focus-visible {
+    outline: 2px solid var(--action);
+    outline-offset: 4px;
+}
+
+
+/* =====================================
+   EMPHASIZED AND CROSSED-OUT THOUGHTS
+   ===================================== */
+
+tw-passage strong,
+tw-passage b {
+    color: var(--accent);
+}
+
+tw-passage em,
+tw-passage i {
+    color: var(--ink);
+}
+
+s, del {
+    color: var(--accent);
+    text-decoration-thickness: 2px;
+}
+
+
+/* =====================================
+   SCATTERED JOURNAL NAVIGATION
+   ===================================== */
+
+.journal-prompt {
+    font-family: "Courier New", monospace;
+    font-size: 17px;
+    letter-spacing: 1px;
+    margin-top: 35px;
+    color: var(--ink);
+}
+
+.journal-nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 28px;
+    margin: 25px 0;
+    padding: 20px 10px;
+}
+
+.journal-nav br {
+    display: none;
+}
+
+
+/* INDIVIDUAL PAPER SCRAPS */
+
+.journal-nav tw-link,
+.journal-nav tw-link.visited {
+    display: inline-block;
+    background: var(--cream);
+    color: var(--ink);
+    padding: 14px 24px;
+    font-family: Georgia, serif;
+    font-size: 20px;
+    font-weight: bold;
+    text-decoration: none;
+    text-align: center;
+
+    box-shadow: 3px 5px 7px rgba(38,60,75,0.28);
+    border: 1px solid rgba(38,60,75,0.15);
+    border-radius: 1px 3px 2px 1px;
+
+    transform: rotate(-5deg);
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease,
+        color 0.3s ease;
+}
+
+
+/* VINTAGE CREAM */
+
+.journal-nav tw-link:nth-of-type(5n+1) {
+    background: var(--cream);
+    transform: rotate(-5deg);
+}
+
+
+/* FADED ROSE */
+
+.journal-nav tw-link:nth-of-type(5n+2) {
+    background: var(--rose);
+    transform: rotate(4deg);
+}
+
+
+/* FADED CAROLINA BLUE */
+
+.journal-nav tw-link:nth-of-type(5n+3) {
+    background: var(--pale-blue);
+    transform: rotate(-3deg);
+}
+
+
+/* MUTED SAGE */
+
+.journal-nav tw-link:nth-of-type(5n+4) {
+    background: var(--sage);
+    transform: rotate(5deg);
+}
+
+
+/* VINTAGE GOLD */
+
+.journal-nav tw-link:nth-of-type(5n+5) {
+    background: var(--gold);
+    transform: rotate(-4deg);
+}
+
+
+/* NAVIGATION ARROWS */
+
+.journal-nav tw-link::after {
+    content: " ↗";
+    font-size: 14px;
+    margin-left: 8px;
+}
+
+
+/* PAPER LIFTING ANIMATION */
+
+.journal-nav tw-link:hover,
+.journal-nav tw-link:focus-visible {
+    transform: translateY(-7px) rotate(0deg);
+    box-shadow: 4px 10px 15px rgba(38,60,75,0.3);
+    color: var(--link);
+    text-decoration: none;
+    cursor: pointer;
+}
+
+
+/* JOURNAL FOOTNOTES */
+
+.journal-footnote {
+    font-style: italic;
+    font-size: 15px;
+    color: var(--ink);
+    text-align: right;
+    margin-top: 15px;
+}
+
+
+/* =====================================
+   ANIMATION 01 — CAROLINA JERSEY
+   IDENTITY PASSAGE
+   ===================================== */
+
+.jersey-scene {
+    text-align: center;
+    margin: 40px auto;
+    padding: 20px 0;
+}
+
+.jersey-sway {
+    display: block;
+    width: 400px;
+    max-width: 90%;
+    height: auto;
+    margin: 0 auto;
+
+    transform-origin: 50% 8%;
+    animation: jerseySway 4s ease-in-out infinite;
+
+    filter: drop-shadow(
+        4px 6px 4px rgba(38,60,75,0.25)
+    );
+}
+
+
+/* JERSEY SWAYING MOTION */
+
+@keyframes jerseySway {
+
+    0%, 100% {
+        transform: rotate(-5deg);
+    }
+
+    50% {
+        transform: rotate(5deg);
+    }
+}
+
+
+/* JERSEY CAPTION */
+
+.jersey-caption {
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 17px;
+    color: var(--ink);
+    margin-top: 20px;
+}
+
+
+/* =====================================
+   ANIMATION 02 — SPINNING CLOCK
+   TIME PASSAGE
+   ===================================== */
+
+.clock-scene {
+    text-align: center;
+    margin: 35px auto;
+    padding: 20px 0;
+}
+
+.journal-clock {
+    display: block;
+    position: relative;
+    width: 300px;
+    height: 300px;
+    max-width: 90%;
+    aspect-ratio: 1 / 1;
+    margin: 0 auto;
+    background: var(--cream);
+    border: 9px solid var(--ink);
+    border-radius: 50%;
+    box-shadow: 5px 7px 12px rgba(38,60,75,0.3);
+    box-sizing: border-box;
+}
+
+
+/* CLOCK NUMBERS */
+
+.clock-number {
+    position: absolute;
+    font-family: "Courier New", monospace;
+    font-size: 21px;
+    font-weight: bold;
+    color: var(--ink);
+    line-height: 1;
+}
+
+.clock-twelve {
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.clock-three {
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.clock-six {
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.clock-nine {
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+
+/* MOVING CLOCK HANDS */
+
+.clock-hand {
+    position: absolute;
+    bottom: 50%;
+    left: 50%;
+    transform-origin: bottom center;
+    border-radius: 5px;
+}
+
+.hour-hand {
+    width: 7px;
+    height: 25%;
+    margin-left: -3.5px;
+    background: var(--ink);
+    animation: clockSpin 36s linear infinite;
+}
+
+.minute-hand {
+    width: 4px;
+    height: 35%;
+    margin-left: -2px;
+    background: var(--ink);
+    animation: clockSpin 6s linear infinite;
+}
+
+.second-hand {
+    width: 2px;
+    height: 40%;
+    margin-left: -1px;
+    background: var(--link);
+    animation: clockSpin 1.5s linear infinite;
+}
+
+.clock-center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 12px;
+    height: 12px;
+    background: var(--link);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+}
+
+
+/* CLOCK ROTATION */
+
+@keyframes clockSpin {
+
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+
+/* CLOCK CAPTION */
+
+.clock-caption {
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 17px;
+    color: var(--ink);
+    margin-top: 25px;
+}
+
+
+/* =====================================
+   REFLECTION AND INPUT BOXES
+   ===================================== */
+
+textarea, input {
+    background: var(--cream);
+    color: var(--ink);
+    border: 1px dashed var(--link);
+    border-radius: 0;
+    padding: 12px;
+    font-family: Georgia, serif;
+    font-size: 18px;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+textarea:focus,
+input:focus {
+    outline: 1px solid var(--accent);
+}
+
+
+/* =====================================
+   REMOVE TWINE RETURN SIDEBAR
+   ===================================== */
+
+tw-sidebar {
+    display: none !important;
+}
+
+
+/* =====================================
+   JOURNAL PAGE TRANSITION
+   ===================================== */
+
+@keyframes turnPage {
+
+    from {
+        opacity: 0;
+        transform: translateY(10px) rotate(-0.5deg);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) rotate(0deg);
+    }
+}
+
+
+/* HIGHLIGHTED TEXT */
+
+::selection {
+    background: var(--link);
+    color: var(--cream);
+}
+
+
+/* =====================================
+   MOBILE COMPATIBILITY
+   ===================================== */
+
+@media (max-width: 600px) {
+
+    tw-story {
+        padding: 25px 20px;
+        font-size: 17px;
+    }
+
+    h1 {
+        font-size: 28px;
+    }
+
+    tw-passage img {
+        width: 95%;
+    }
+
+    .journal-nav {
+        gap: 20px;
+        padding: 15px 5px;
+    }
+
+    .journal-nav tw-link {
+        font-size: 17px;
+        padding: 12px 18px;
+    }
+
+    .journal-prompt {
+        font-size: 15px;
+    }
+
+    .journal-footnote {
+        font-size: 13px;
+    }
+
+    .jersey-sway {
+        width: 300px;
+    }
+
+    .jersey-caption {
+        font-size: 15px;
+    }
+
+    .clock-caption {
+        font-size: 15px;
+    }
+}
+
+
+/* =====================================
+   REDUCED MOTION ACCESSIBILITY
+   ===================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    tw-passage {
+        animation: none;
+    }
+
+    tw-passage img {
+        transition: none;
+    }
+
+    .journal-nav tw-link {
+        transition: none;
+    }
+
+    .journal-nav tw-link:hover,
+    .journal-nav tw-link:focus-visible {
+        transform: none;
+    }
+
+    .jersey-sway {
+        animation: none;
+    }
+
+    .clock-hand {
+        animation: none;
+    }
+
+    tw-link,
+    .enchantment-link {
+        transition: none;
+    }
+}
+
+
+/* =====================================
+   ANIMATION 03 — VIBRATING PHONE
+   RELATIONSHIPS PASSAGE
+   ===================================== */
+
+.phone-scene {
+    text-align: center;
+    margin: 40px auto;
+}
+
+.journal-phone {
+    width: 280px;
+    max-width: 90%;
+    margin: 0 auto;
+    padding: 12px;
+    background: var(--ink);
+    border-radius: 35px;
+    box-sizing: border-box;
+    box-shadow: 6px 9px 15px rgba(38,60,75,0.35);
+}
+
+.phone-screen {
+    background: var(--cream);
+    border-radius: 25px;
+    padding: 15px;
+    min-height: 350px;
+    color: var(--ink);
+}
+
+.phone-camera {
+    width: 70px;
+    height: 9px;
+    background: var(--ink);
+    border-radius: 20px;
+    margin: 0 auto 20px;
+}
+
+.phone-time {
+    font-family: "Courier New", monospace;
+    font-size: 40px;
+    font-weight: bold;
+    line-height: 1.2;
+}
+
+.phone-count {
+    font-family: "Courier New", monospace;
+    font-size: 13px;
+    font-weight: bold;
+    margin: 15px 0;
+}
+
+.phone-notification {
+    background: #f5efdf;
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 10px;
+    text-align: left;
+    font-size: 15px;
+    line-height: 1.6;
+    box-shadow: 1px 3px 5px rgba(38,60,75,0.15);
+}
+
+.phone-notification tw-link {
+    display: block;
+    font-size: 16px;
+}
+
+.phone-caption {
+    font-family: Georgia, serif;
+    font-size: 17px;
+    font-style: italic;
+    color: var(--ink);
+    margin-top: 25px;
+}
+
+
+/* PHONE VIBRATION */
+
+.phone-vibrate {
+    animation: phoneBuzz 2s ease-in-out infinite;
+}
+
+@keyframes phoneBuzz {
+    0%, 80%, 100% {
+        transform: translateX(0);
+    }
+
+    83%, 89%, 95% {
+        transform: translateX(-3px) rotate(-1deg);
+    }
+
+    86%, 92%, 98% {
+        transform: translateX(3px) rotate(1deg);
+    }
+}
+
+
+/* MOBILE COMPATIBILITY */
+
+@media (max-width: 600px) {
+    .journal-phone {
+        width: 260px;
+    }
+
+    .phone-caption {
+        font-size: 15px;
+    }
+}
+
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+    .phone-vibrate {
+        animation: none;
+    }
 }
 
 
 
-  
-  </style><script role="script" id="twine-user-script" type="text/twine-javascript"></script><tw-tag name="Startup" color="orange"></tw-tag><tw-tag name="startup" color="yellow"></tw-tag><tw-passagedata pid="1" name="Start" tags="" position="750,525" size="100,100">(set: $pressure to 0)
+/* =====================================
+   ANIMATION 04 — DRAINING GLASS
+   EXHAUSTION PASSAGE
+   ===================================== */
+
+.glass-scene {
+    text-align: center;
+    margin: 40px auto;
+    padding: 20px 0;
+}
+
+.journal-glass {
+    position: relative;
+    width: 180px;
+    height: 260px;
+    margin: 0 auto;
+    overflow: hidden;
+
+    background: rgba(255,255,255,0.15);
+
+    border: 4px solid #526b7b;
+    border-top: 2px solid #526b7b;
+    border-radius: 8px 8px 35px 35px;
+
+    box-shadow: 5px 8px 12px rgba(38,60,75,0.25);
+    box-sizing: border-box;
+}
+
+
+/* WATER INSIDE THE GLASS */
+
+.glass-water {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+
+    background: linear-gradient(
+        90deg,
+        #6398b8,
+        #9ec9e1,
+        #6398b8
+    );
+
+    transition: height 1.2s ease;
+}
+
+
+/* WATER SURFACE */
+
+.glass-water::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 8px;
+    background: #c4e0ed;
+    border-radius: 50%;
+    animation: waterSurface 3s ease-in-out infinite;
+}
+
+@keyframes waterSurface {
+    0%, 100% {
+        transform: scaleY(1);
+    }
+
+    50% {
+        transform: scaleY(1.6);
+    }
+}
+
+
+/* GLASS REFLECTION */
+
+.glass-shine {
+    position: absolute;
+    top: 15px;
+    bottom: 25px;
+    left: 12px;
+    width: 8px;
+    background: rgba(255,255,255,0.35);
+    border-radius: 10px;
+    pointer-events: none;
+}
+
+
+/* ENERGY PERCENTAGE */
+
+.glass-percentage {
+    position: absolute;
+    inset: 0;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-family: "Courier New", monospace;
+    font-size: 30px;
+    font-weight: bold;
+    color: var(--ink);
+}
+
+
+/* GLASS CAPTION */
+
+.glass-caption {
+    font-family: Georgia, serif;
+    font-size: 17px;
+    font-style: italic;
+    color: var(--ink);
+    margin-top: 25px;
+}
+
+.energy-status {
+    font-family: "Courier New", monospace;
+    font-weight: bold;
+    font-size: 18px;
+    text-align: center;
+    letter-spacing: 1px;
+    margin: 20px 0;
+}
+
+
+/* RESPONSIBILITY OPTIONS */
+
+.energy-task {
+    display: block;
+    padding: 12px 18px;
+    margin: 15px 0;
+
+    background: var(--cream);
+    border: 1px solid rgba(38,60,75,0.2);
+
+    box-shadow: 3px 4px 6px rgba(38,60,75,0.15);
+}
+
+
+/* MOBILE COMPATIBILITY */
+
+@media (max-width: 600px) {
+    .journal-glass {
+        width: 150px;
+        height: 220px;
+    }
+
+    .glass-caption {
+        font-size: 15px;
+    }
+
+    .glass-percentage {
+        font-size: 25px;
+    }
+}
+
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+    .glass-water {
+        transition: none;
+    }
+
+    .glass-water::before {
+        animation: none;
+    }
+}
+@keyframes refillGlass {
+    from {
+        height: 0%;
+    }
+
+    to {
+        height: 100%;
+    }
+}
+
+@keyframes waterAppear {
+    from {
+        opacity: 0.7;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+.glass-water {
+    animation: waterAppear 0.5s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .glass-water {
+        animation: none !important;
+    }
+}
+
+
+/* =====================================
+   ANIMATION 05 — GROWING TROPHY
+   SUCCESS PASSAGE
+   ===================================== */
+
+.trophy-scene {
+    text-align: center;
+    margin: 35px auto;
+    padding: 15px 0;
+}
+
+.trophy-stage {
+    height: 340px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+}
+
+.journal-trophy {
+    display: block;
+    width: 130px;
+    max-width: 90%;
+    height: auto;
+    margin: 0 auto;
+
+    filter: drop-shadow(
+        5px 7px 5px rgba(38,60,75,0.30)
+    );
+
+    transition: width 0.8s ease;
+}
+
+
+/* TROPHY GROWTH LEVELS */
+
+.trophy-level-0 {
+    width: 130px;
+}
+
+.trophy-level-1 {
+    width: 170px;
+}
+
+.trophy-level-2 {
+    width: 210px;
+}
+
+.trophy-level-3 {
+    width: 250px;
+}
+
+.trophy-level-4 {
+    width: 290px;
+}
+
+
+/* TROPHY CAPTION */
+
+.trophy-caption {
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 17px;
+    color: var(--ink);
+    margin-top: 25px;
+}
+
+
+/* ACHIEVEMENT COUNTER */
+
+.achievement-counter {
+    font-family: "Courier New", monospace;
+    font-size: 18px;
+    font-weight: bold;
+    text-align: center;
+    letter-spacing: 1px;
+    margin: 25px 0;
+}
+
+
+/* TROPHY SHIMMER */
+
+.trophy-star {
+    animation: trophyShimmer 3s ease-in-out infinite;
+}
+
+@keyframes trophyShimmer {
+    0%, 100% {
+        opacity: 0.6;
+    }
+
+    50% {
+        opacity: 1;
+    }
+}
+
+
+/* MOBILE COMPATIBILITY */
+
+@media (max-width: 600px) {
+    .trophy-stage {
+        height: 290px;
+    }
+
+    .trophy-level-0 {
+        width: 100px;
+    }
+
+    .trophy-level-1 {
+        width: 140px;
+    }
+
+    .trophy-level-2 {
+        width: 180px;
+    }
+
+    .trophy-level-3 {
+        width: 220px;
+    }
+
+    .trophy-level-4 {
+        width: 250px;
+    }
+
+    .trophy-caption {
+        font-size: 15px;
+    }
+}
+
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+    .journal-trophy {
+        transition: none;
+    }
+
+    .trophy-star {
+        animation: none;
+    }
+}
+
+tw-hook[name="trophy"] {
+    display: block;
+    width: 100%;
+}
+
+.journal-trophy {
+    width: var(--trophy-size, 130px);
+    max-width: 90%;
+}</style><script role="script" id="twine-user-script" type="text/twine-javascript"></script><tw-tag name="Startup" color="orange"></tw-tag><tw-tag name="startup" color="yellow"></tw-tag><tw-passagedata pid="1" name="Start" tags="" position="750,525" size="100,100">(set: $pressure to 0)
 (set: $connection to 0)
 (set: $visitedThemes to (a:))
 
-MORE THAN THE GAME
+&lt;h1&gt;MORE THAN THE GAME.&lt;/h1&gt;
+
+&lt;img src=&quot;https://rktennn10.github.io/basketball.jpeg&quot; alt=&quot;A basketball resting on the floor&quot; width=&quot;100%&quot;&gt;
 
 Basketball.
 
@@ -54,18 +1166,36 @@ There is no perfect answer.
 You can love something deeply and still struggle with what it demands from you.
 ]
 
-CHOOSE A THOUGHT TO EXPLORE:
 
+
+&lt;div class=&quot;journal-prompt&quot;&gt;
+CHOOSE A THOUGHT TO EXPLORE:
+&lt;/div&gt;
+
+&lt;div class=&quot;journal-nav&quot;&gt;
 [[Identity]]
 [[Pressure]]
 [[Sacrifice]]
 [[Exhaustion]]
 [[Passion]]
+&lt;/div&gt;
+
+&lt;div class=&quot;journal-footnote&quot;&gt;
+There is no right place to begin.
+&lt;/div&gt;
 </tw-passagedata><tw-passagedata pid="2" name="Identity" tags="" position="600,100" size="100,100">(set: $pressure to 0)
 (set: $connection to 0)
 (set: $visitedThemes to (a:))
 
-Who are you when the jersey comes off?
+&lt;h1&gt;Who are you when the jersey comes off?&lt;/h1&gt;
+
+&lt;div class=&quot;jersey-scene&quot;&gt;
+&lt;svg class=&quot;jersey-sway&quot; viewBox=&quot;0 0 220 220&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot;&gt;&lt;path d=&quot;M110 22 Q100 12 111 7 Q124 3 121 15 L110 26 L49 56 Q45 60 53 60 H167 Q175 60 171 56 L110 26&quot; fill=&quot;none&quot; stroke=&quot;#52616a&quot; stroke-width=&quot;3&quot;/&gt;&lt;path d=&quot;M65 48 L91 43 Q110 77 129 43 L155 48 L169 83 Q143 91 149 113 L156 198 Q110 205 64 198 L71 113 Q77 91 51 83 Z&quot; fill=&quot;#7BAFD4&quot; stroke=&quot;#eee8db&quot; stroke-width=&quot;4&quot;/&gt;&lt;text x=&quot;110&quot; y=&quot;106&quot; text-anchor=&quot;middle&quot; font-size=&quot;15&quot; font-family=&quot;Arial&quot; font-weight=&quot;bold&quot; fill=&quot;white&quot;&gt;CAROLINA&lt;/text&gt;&lt;text x=&quot;110&quot; y=&quot;157&quot; text-anchor=&quot;middle&quot; font-size=&quot;46&quot; font-family=&quot;Arial&quot; font-weight=&quot;bold&quot; fill=&quot;white&quot;&gt;10&lt;/text&gt;&lt;/svg&gt;
+&lt;div class=&quot;jersey-caption&quot;&gt;
+How much of who I am hangs on this jersey?
+&lt;/div&gt;
+&lt;/div&gt;
+
 
 For years, basketball has been the first thing people associate with you.
 
@@ -99,10 +1229,12 @@ You&#39;ve remembered what made basketball special.
 That love is part of you, but it isn&#39;t all of you.
 ]
 
+&lt;div class=&quot;journal-nav&quot;&gt;
 [[Beyond the Jersey]]
 [[Expectations]]
 [[Passion]]
-[[Balance]]</tw-passagedata><tw-passagedata pid="3" name="Pressure" tags="" position="1175,400" size="100,100">PRESSURE
+[[Balance]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="3" name="Pressure" tags="" position="1175,400" size="100,100">&lt;h1&gt;PRESSURE&lt;/h1&gt;
 
 (if: $visitedThemes contains &quot;Pressure&quot;)[
 You&#39;ve been here before.
@@ -145,8 +1277,9 @@ feels smaller than one mistake.
 ]
 ]
 
+
 |release)[
-(link-replace: &quot;Put the weight down.&quot;)[
+&lt;span class=&quot;action-link&quot;&gt;(link-replace: &quot;Put the weight down.&quot;)[
 (replace: ?voices)[]
 (replace: ?controls)[]
 (replace: ?weight)[PRESSURE RELEASED.]
@@ -154,16 +1287,20 @@ feels smaller than one mistake.
 You don&#39;t have to carry everything at once.
 
 Your performance is not your worth.
-]
+]&lt;/span&gt;
 ]
 
+&lt;div class=&quot;journal-nav&quot;&gt;
 [[Perfection]]
 [[Self-Doubt]]
 [[Exhaustion]]
 [[Identity]]
 [[Control]]
+&lt;/div&gt;
+</tw-passagedata><tw-passagedata pid="4" name="Sacrifice" tags="" position="425,825" size="100,100">&lt;h1&gt;SACRIFICE&lt;/h1&gt;
 
-</tw-passagedata><tw-passagedata pid="4" name="Sacrifice" tags="" position="425,825" size="100,100">SACRIFICE
+&lt;img src=&quot;https://rktennn10.github.io/Sacrifice.jpeg&quot; alt=&quot;an airport with an suitcase&quot; width=&quot;100%&quot;&gt;
+
 
 Everything comes with a cost.
 
@@ -203,76 +1340,143 @@ I can be grateful for everything basketball has given me while acknowledging eve
 Both feelings can exist at the same time.
 ]
 
+&lt;div class=&quot;journal-nav&quot;&gt;
 [[Relationships]]
 [[Time]]
 [[Success]]
 [[Passion]]
-</tw-passagedata><tw-passagedata pid="5" name="Exhaustion" tags="" position="800,1050" size="100,100">EXHAUSTION
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="5" name="Exhaustion" tags="" position="800,1050" size="100,100">
+&lt;h1&gt;EXHAUSTION&lt;/h1&gt;
 
-Being tired isn&#39;t always something sleep can fix.
+There is a difference between being tired
+and having nothing left to give.
 
-Sometimes, you wake up already feeling drained.
-
-But there are still things that need to get done.
+Sometimes, you don&#39;t realize how empty you are
+until someone asks for a little more.
 
 (set: _energy to 100)
 
+&lt;div class=&quot;glass-scene&quot;&gt;
+
+&lt;div class=&quot;journal-glass&quot;&gt;
+|water&gt;[(print: &#39;&lt;div class=&quot;glass-water&quot; style=&quot;height:&#39; + (str: _energy) + &#39;%;&quot;&gt;&lt;/div&gt;&#39;)]
+&lt;div class=&quot;glass-shine&quot;&gt;&lt;/div&gt;
+&lt;div class=&quot;glass-percentage&quot;&gt;|percentage&gt;[100%]&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;glass-caption&quot;&gt;
+You cannot keep pouring from an empty glass.
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;div class=&quot;energy-status&quot;&gt;
 |energy&gt;[ENERGY: 100%]
+&lt;/div&gt;
+
+How much more can you give?
 
 |tasks&gt;[
+
+&lt;div class=&quot;energy-task&quot;&gt;
 (link-replace: &quot;Go to practice.&quot;)[
 (set: _energy to _energy - 25)
 (replace: ?energy)[ENERGY: (print: _energy)%]
-Practice completed.
-]
+(replace: ?percentage)[(print: _energy)%]
+(replace: ?water)[(print: &#39;&lt;div class=&quot;glass-water&quot; style=&quot;height:&#39; + (str: _energy) + &#39;%;&quot;&gt;&lt;/div&gt;&#39;)]
 
+Another practice completed.
+
+Your body is tired, but the day isn&#39;t over.
+]
+&lt;/div&gt;
+
+&lt;div class=&quot;energy-task&quot;&gt;
 (link-replace: &quot;Finish your schoolwork.&quot;)[
 (set: _energy to _energy - 20)
 (replace: ?energy)[ENERGY: (print: _energy)%]
-Assignment submitted.
-]
+(replace: ?percentage)[(print: _energy)%]
+(replace: ?water)[(print: &#39;&lt;div class=&quot;glass-water&quot; style=&quot;height:&#39; + (str: _energy) + &#39;%;&quot;&gt;&lt;/div&gt;&#39;)]
 
-(link-replace: &quot;Watch extra film.&quot;)[
+Another assignment submitted.
+
+Being a student doesn&#39;t stop when practice ends.
+]
+&lt;/div&gt;
+
+&lt;div class=&quot;energy-task&quot;&gt;
+(link-replace: &quot;Watch more film.&quot;)[
 (set: _energy to _energy - 15)
 (replace: ?energy)[ENERGY: (print: _energy)%]
-Film completed.
-]
+(replace: ?percentage)[(print: _energy)%]
+(replace: ?water)[(print: &#39;&lt;div class=&quot;glass-water&quot; style=&quot;height:&#39; + (str: _energy) + &#39;%;&quot;&gt;&lt;/div&gt;&#39;)]
 
+Another opportunity to improve.
+
+Even when your body stops moving,
+your mind keeps working.
+]
+&lt;/div&gt;
+
+&lt;div class=&quot;energy-task&quot;&gt;
 (link-replace: &quot;Show up for everyone else.&quot;)[
 (set: _energy to _energy - 25)
 (replace: ?energy)[ENERGY: (print: _energy)%]
-Everyone is taken care of.
+(replace: ?percentage)[(print: _energy)%]
+(replace: ?water)[(print: &#39;&lt;div class=&quot;glass-water&quot; style=&quot;height:&#39; + (str: _energy) + &#39;%;&quot;&gt;&lt;/div&gt;&#39;)]
+
+Another piece of yourself given away.
+
+Who is showing up for you?
+]
+&lt;/div&gt;
+
+]
+
+|pushing&gt;[
+(link-replace: &quot;Keep pushing.&quot;)[
+(set: _energy to 0)
+(replace: ?energy)[ENERGY: 0%]
+(replace: ?percentage)[0%]
+(replace: ?water)[]
+(replace: ?tasks)[]
+
+&#39;&#39;There is nothing left to give.&#39;&#39;
+
+But somehow, you still feel like
+you should be doing more.
 ]
 ]
 
 |recovery&gt;[
-(link-replace: &quot;Keep pushing.&quot;)[
-(set: _energy to 0)
-(replace: ?energy)[ENERGY: 0%]
-(replace: ?tasks)[]
-
-You have nothing left to give.
-
-But somehow, you still feel like you haven&#39;t done enough.
-]
-
-(link-replace: &quot;Give yourself permission to rest.&quot;)[
+&lt;span class=&quot;action-link&quot;&gt;(link-replace: &quot;Give yourself permission to rest.&quot;)[
 (set: _energy to 100)
-(replace: ?energy)[ENERGY: RESTORING]
+(replace: ?energy)[ENERGY: RESTORED]
+(replace: ?percentage)[100%]
+(replace: ?water)[&lt;div class=&quot;glass-water&quot; style=&quot;height:100%; animation: refillGlass 2s ease;&quot;&gt;&lt;/div&gt;]
 (replace: ?tasks)[]
+(replace: ?pushing)[]
 
-You cannot continuously pour from an empty cup.
+&#39;&#39;Rest is not giving up.&#39;&#39;
 
-Taking care of yourself is a responsibility, too.
+It is giving yourself a chance to continue.
+
+You deserve to be replenished,
+not just relied upon.
+]&lt;/span&gt;
 ]
-]
 
+&lt;div class=&quot;journal-nav&quot;&gt;
 [[Rest]]
 [[Guilt]]
 [[Injury]]
 [[Pressure]]
 [[Balance]]
-</tw-passagedata><tw-passagedata pid="6" name="Passion" tags="" position="1225,700" size="100,100">PASSION
+&lt;/div&gt;
+</tw-passagedata><tw-passagedata pid="6" name="Passion" tags="" position="1225,700" size="100,100">&lt;h1&gt;PASSION&lt;/h1&gt;
+
+&lt;img src=&quot;https://rktennn10.github.io/passion.jpeg&quot; alt=&quot;A basketball on the ground&quot; width=&quot;100%&quot;&gt;
+
 
 Before basketball became a responsibility,
 it was something you loved.
@@ -340,10 +1544,12 @@ Maybe it just got buried.
 ]
 ]
 
+&lt;div class=&quot;journal-nav&quot;&gt;
 [[Childhood]]
 [[Joy]]
 [[Identity]]
-[[Freedom]]</tw-passagedata><tw-passagedata pid="7" name="Expectations" tags="" position="900,150" size="100,100">EXPECTATIONS
+[[Freedom]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="7" name="Expectations" tags="" position="900,150" size="100,100">&lt;h1&gt;EXPECTATIONS&lt;/h1&gt;
 
 Everyone expects something.
 
@@ -378,11 +1584,12 @@ You should be better. You should be doing more. You can&#39;t afford to fail.
 Maybe I just want to enjoy the game without feeling like every mistake defines me.
 ]
 
+&lt;div class=&quot;journal-nav&quot;&gt;
 [[Perfection]]
 [[Control]]
 [[Identity]]
 [[Pressure]]
-</tw-passagedata><tw-passagedata pid="8" name="Perfection" tags="" position="1450,400" size="100,100">PERFECTION
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="8" name="Perfection" tags="" position="1450,400" size="100,100">&lt;h1&gt;PERFECTION&lt;/h1&gt;
 
 You did almost everything right.
 
@@ -420,21 +1627,26 @@ How many times are you going to do this to yourself?
 ]
 ]
 
-|acceptance)[
-(link-replace: &quot;Stop chasing perfection.&quot;)[
-You were never supposed to be perfect.
 
-Making mistakes doesn&#39;t erase your progress.
+|acceptance)[
+&lt;span class=&quot;action-link&quot;&gt;(link-replace: &quot;Stop chasing perfection.&quot;)[
+What if 99% was enough?
+
+What if making mistakes didn&#39;t make you any less capable?
+
+Growth does not require perfection.
 
 You are allowed to be a work in progress.
-]
+]&lt;/span&gt;
 ]
 
+
+&lt;div class=&quot;journal-nav&quot;&gt;
 [[Self-Doubt]]
 [[Pressure]]
 [[Success]]
 [[Control]]
-</tw-passagedata><tw-passagedata pid="9" name="Self-Doubt" tags="" position="1400,150" size="100,100">SELF-DOUBT
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="9" name="Self-Doubt" tags="" position="1400,150" size="100,100">&lt;h1&gt;SELF-DOUBT&lt;/h1&gt;
 
 Sometimes, all it takes is one thought.
 
@@ -463,27 +1675,32 @@ What if...
 ]
 ]
 
-(link-replace: &quot;Interrupt the spiral.&quot;)[
+(&lt;span class=&quot;action-link&quot;&gt;(link-replace: &quot;Interrupt the spiral.&quot;)[
 (replace: ?spiral)[
 What if I am growing?
 
-What if making mistakes is part of becoming better?
+What if I am learning?
 
 What if I am exactly where I need to be?
 ]
 
 Not every thought deserves your belief.
-]
+]&lt;/span&gt;
 
+&lt;div class=&quot;journal-nav&quot;&gt;
 [[Guilt]]
 [[Pressure]]
 [[Perfection]]
-[[Identity]]</tw-passagedata><tw-passagedata pid="10" name="Beyond the Jersey" tags="" position="750,0" size="100,100">(if: not ($visitedThemes contains &quot;Beyond the Jersey&quot;))[
+[[Identity]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="10" name="Beyond the Jersey" tags="" position="750,0" size="100,100">(if: not ($visitedThemes contains &quot;Beyond the Jersey&quot;))[
 (set: $connection to $connection + 1)
 (set: $visitedThemes to $visitedThemes + (a: &quot;Beyond the Jersey&quot;))
 ]
 
-BEYOND THE JERSEY
+&lt;h1&gt;BEYOND THE JERSEY&lt;/h1&gt;
+&lt;img src=&quot;https://rktennn10.github.io/Beyondthejersey.jpeg&quot; alt=&quot;A basketball resting on the floor&quot; width=&quot;100%&quot;&gt;
+
+
 
 Take away the uniform.
 Take away the statistics.
@@ -528,11 +1745,20 @@ You have already experienced what it feels like to carry expectations.
 Here, you don&#39;t have to prove anything.
 ]
 
+&lt;div class=&quot;journal-nav&quot;&gt;
 [[Freedom]]
 [[Relationships]]
 [[Identity]]
 [[Balance]]
-</tw-passagedata><tw-passagedata pid="11" name="Time" tags="" position="500,1000" size="100,100">TIME
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="11" name="Time" tags="" position="500,1000" size="100,100">
+&lt;h1&gt;TIME&lt;/h1&gt;
+
+&lt;div class=&quot;clock-scene&quot;&gt;
+&lt;div class=&quot;journal-clock&quot;&gt;&lt;span class=&quot;clock-number clock-twelve&quot;&gt;12&lt;/span&gt;&lt;span class=&quot;clock-number clock-three&quot;&gt;3&lt;/span&gt;&lt;span class=&quot;clock-number clock-six&quot;&gt;6&lt;/span&gt;&lt;span class=&quot;clock-number clock-nine&quot;&gt;9&lt;/span&gt;&lt;div class=&quot;clock-hand hour-hand&quot;&gt;&lt;/div&gt;&lt;div class=&quot;clock-hand minute-hand&quot;&gt;&lt;/div&gt;&lt;div class=&quot;clock-hand second-hand&quot;&gt;&lt;/div&gt;&lt;div class=&quot;clock-center&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&quot;clock-caption&quot;&gt;
+24 hours. How many actually belong to you?
+&lt;/div&gt;
+&lt;/div&gt;
 
 (if: $visitedThemes contains &quot;Time&quot;)[
 Another day. The same routine.
@@ -571,56 +1797,158 @@ But how much of it actually belongs to you?
 How much of today did you actually get to experience?
 ]
 
-(link-replace: &quot;I wish I had more time.&quot;)[
+&lt;span class=&quot;action-link&quot;&gt;(link-replace: &quot;I wish I had more time.&quot;)[
 Maybe it&#39;s not about having more time.
 
 Maybe it&#39;s about having more control over the time you have.
-]
+]&lt;/span&gt;
 ]
 
+&lt;div class=&quot;journal-nav&quot;&gt;
 [[Relationships]]
 [[Sacrifice]]
 [[Freedom]]
-[[Exhaustion]]</tw-passagedata><tw-passagedata pid="12" name="Relationships" tags="" position="300,1000" size="100,100">RELATIONSHIPS
+[[Exhaustion]]
+&lt;/div&gt;
+</tw-passagedata><tw-passagedata pid="12" name="Relationships" tags="" position="300,1000" size="100,100">
+&lt;h1&gt;RELATIONSHIPS&lt;/h1&gt;
 
-There are people who love you outside of basketball.
+Sometimes, being present for the game means
+being absent somewhere else.
 
-People who don&#39;t care how many points you scored.
+(set: _unread to 4)
 
-People who just want your time.
+&lt;div class=&quot;phone-scene&quot;&gt;
 
-But life doesn&#39;t stop for everyone else when basketball season starts.
+|phone&gt;[
+&lt;div class=&quot;journal-phone phone-vibrate&quot;&gt;
+&lt;div class=&quot;phone-screen&quot;&gt;
 
-You have 4 unread notifications.
+&lt;div class=&quot;phone-camera&quot;&gt;&lt;/div&gt;
 
-(link-replace: &quot;MISSED CALL — MOM&quot;)[
-Hey, just checking on you. Call me whenever you get a chance. Love you.
+&lt;div class=&quot;phone-time&quot;&gt;9:41&lt;/div&gt;
+
+&lt;div class=&quot;phone-count&quot;&gt;
+|notifications&gt;[4 UNREAD NOTIFICATIONS]
+&lt;/div&gt;
+
+&lt;div class=&quot;phone-notification&quot;&gt;
+(link-replace: &quot;MOM — New message&quot;)[
+(set: _unread to _unread - 1)
+(replace: ?notifications)[(print: _unread) UNREAD NOTIFICATIONS]
+
+&#39;&#39;MOM:&#39;&#39;
+
+Call me when you get a chance.
+I just wanted to hear your voice.
 ]
+&lt;/div&gt;
 
-(link-replace: &quot;NEW MESSAGE — FRIEND&quot;)[
-We&#39;re all getting together tonight. Wish you could come.
+&lt;div class=&quot;phone-notification&quot;&gt;
+(link-replace: &quot;FRIEND — New message&quot;)[
+(set: _unread to _unread - 1)
+(replace: ?notifications)[(print: _unread) UNREAD NOTIFICATIONS]
+
+&#39;&#39;FRIEND:&#39;&#39;
+
+We missed you tonight.
+Hopefully you can make it next time.
 ]
+&lt;/div&gt;
 
-(link-replace: &quot;NEW MESSAGE — FAMILY&quot;)[
-We missed you this weekend. Hopefully we&#39;ll see you soon.
+&lt;div class=&quot;phone-notification&quot;&gt;
+(link-replace: &quot;FAMILY — New message&quot;)[
+(set: _unread to _unread - 1)
+(replace: ?notifications)[(print: _unread) UNREAD NOTIFICATIONS]
+
+&#39;&#39;FAMILY:&#39;&#39;
+
+Wish you could have been here.
+We&#39;ll send you pictures.
 ]
+&lt;/div&gt;
 
-(link-replace: &quot;UNSENT MESSAGE — YOU&quot;)[
+&lt;div class=&quot;phone-notification&quot;&gt;
+(link-replace: &quot;YOU — Unsent message&quot;)[
+(set: _unread to _unread - 1)
+(replace: ?notifications)[(print: _unread) UNREAD NOTIFICATIONS]
+
+&#39;&#39;YOU:&#39;&#39;
+
 I&#39;m sorry I haven&#39;t been around much.
 
-I promise I haven&#39;t forgotten about you.
+I miss you all more than you know.
+]
+&lt;/div&gt;
+
+&lt;/div&gt;
+&lt;/div&gt;
 ]
 
-(link-reveal: &quot;Clear all notifications.&quot;)[
-Clearing the notifications doesn&#39;t erase the missed moments.
+&lt;div class=&quot;phone-caption&quot;&gt;
+How many moments have you missed while chasing a dream?
+&lt;/div&gt;
 
-Sometimes the hardest sacrifices are the ones nobody sees.
+&lt;/div&gt;
+
+(live: 500ms)[
+(if: _unread is 0)[
+(stop:)
+
+(replace: ?phone)[
+&lt;div class=&quot;journal-phone&quot;&gt;
+&lt;div class=&quot;phone-screen&quot;&gt;
+&lt;div class=&quot;phone-camera&quot;&gt;&lt;/div&gt;
+&lt;div class=&quot;phone-time&quot;&gt;9:41&lt;/div&gt;
+&lt;div class=&quot;phone-count&quot;&gt;
+ALL MESSAGES READ
+&lt;/div&gt;
+
+&lt;div class=&quot;phone-notification&quot;&gt;
+Four messages.
+
+Four reminders that life continues outside of basketball.
+&lt;/div&gt;
+
+&lt;div class=&quot;phone-notification&quot;&gt;
+You can miss someone and still love what you&#39;re doing.
+&lt;/div&gt;
+
+&lt;/div&gt;
+&lt;/div&gt;
 ]
 
+(show: ?reflection)
+]
+]
+
+|reflection)[
+Reading a message isn&#39;t the same as being there.
+
+Sometimes, the hardest part of chasing your dream
+is knowing what you&#39;re missing along the way.
+
+&lt;span class=&quot;action-link&quot;&gt;(link-replace: &quot;Make room for the people you love.&quot;)[
+You don&#39;t have to give everyone all of your time.
+
+Sometimes, a phone call is enough.
+
+A conversation.
+
+A reminder that you&#39;re thinking about them.
+
+The people who love you deserve a place in your life,
+and you deserve a place in theirs.
+]&lt;/span&gt;
+]
+
+&lt;div class=&quot;journal-nav&quot;&gt;
 [[Sacrifice]]
 [[Time]]
 [[Beyond the Jersey]]
-[[Guilt]]</tw-passagedata><tw-passagedata pid="13" name="Rest" tags="" position="725,1175" size="100,100">REST
+[[Guilt]]
+&lt;/div&gt;
+</tw-passagedata><tw-passagedata pid="13" name="Rest" tags="" position="725,1175" size="100,100">&lt;h1&gt;REST&lt;/h1&gt;
 
 (if: $visitedThemes contains &quot;Rest&quot;)[
 
@@ -664,10 +1992,13 @@ Being still doesn&#39;t mean you&#39;re falling behind.
 
 ]
 
+&lt;div class=&quot;journal-nav&quot;&gt;
 [[Guilt]]
 [[Exhaustion]]
 [[Freedom]]
-[[Balance]]</tw-passagedata><tw-passagedata pid="14" name="Guilt" tags="" position="925,1175" size="100,100">GUILT
+[[Balance]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="14" name="Guilt" tags="" position="925,1175" size="100,100">
+&lt;h1&gt;GUILT&lt;/h1&gt;
 
 Why does choosing yourself sometimes feel like
 you&#39;re letting someone else down?
@@ -729,7 +2060,7 @@ What if never taking a break is what&#39;s holding me back?
 ]
 
 (replace: ?response)[
-(link-replace: &quot;Allow both voices to exist.&quot;)[
+&lt;span class=&quot;action-link&quot;&gt;(link-replace: &quot;Allow both voices to exist.&quot;)[
 (replace: ?conversation)[
 I can love basketball and still need time away from it.
 
@@ -741,17 +2072,20 @@ Both things can be true.
 (set: _voice to 6)
 
 Guilt doesn&#39;t always mean you&#39;ve done something wrong.
-]
+]&lt;/span&gt;
 ]
 ]
 ]
 ]
 
+&lt;div class=&quot;journal-nav&quot;&gt;
 [[Rest]]
 [[Sacrifice]]
 [[Pressure]]
 [[Beyond the Jersey]]
-[[Balance]]</tw-passagedata><tw-passagedata pid="15" name="Childhood" tags="" position="1325,900" size="100,100">CHILDHOOD
+[[Balance]]
+&lt;/div&gt;
+</tw-passagedata><tw-passagedata pid="15" name="Childhood" tags="" position="1325,900" size="100,100">&lt;h1&gt;CHILDHOOD&lt;/h1&gt;
 
 Before the scholarships.
 Before the statistics.
@@ -819,11 +2153,12 @@ Maybe she would just be excited that you made it.
 &#39;&#39;Don&#39;t forget the little girl who dreamed of being where you are today.&#39;&#39;
 ]
 
+&lt;div class=&quot;journal-nav&quot;&gt;
 [[Passion]]
 [[Joy]]
 [[Success]]
 [[Identity]]
-</tw-passagedata><tw-passagedata pid="16" name="Joy" tags="" position="1425,725" size="100,100">JOY
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="16" name="Joy" tags="" position="1425,725" size="100,100">&lt;h1&gt;JOY&lt;/h1&gt;
 
 Not every meaningful moment makes the highlight reel.
 
@@ -889,12 +2224,13 @@ Not everything valuable can be measured.
 ]
 ]
 
+&lt;div class=&quot;journal-nav&quot;&gt;
 [[Passion]]
 [[Childhood]]
 [[Balance]]
 [[Relationships]]
-
-</tw-passagedata><tw-passagedata pid="17" name="Control" tags="" position="1225,0" size="100,100">CONTROL
+&lt;/div&gt;
+</tw-passagedata><tw-passagedata pid="17" name="Control" tags="" position="1225,0" size="100,100">&lt;h1&gt;CONTROL&lt;/h1&gt;
 
 So much of your life revolves around outcomes.
 
@@ -968,10 +2304,15 @@ without controlling everything that happens.
 There is freedom in knowing the difference.
 ]
 
+&lt;div class=&quot;journal-nav&quot;&gt;
 [[Freedom]]
 [[Pressure]]
 [[Perfection]]
-[[Balance]]</tw-passagedata><tw-passagedata pid="18" name="Freedom" tags="" position="900,25" size="100,100">FREEDOM
+[[Balance]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="18" name="Freedom" tags="" position="900,25" size="100,100">&lt;h1&gt;FREEDOM&lt;/h1&gt;
+
+&lt;img src=&quot;https://rktennn10.github.io/freedom.jpeg&quot; alt=&quot;A window&quot; width=&quot;100%&quot;&gt;
+
 
 Imagine having a day that belongs entirely to you.
 
@@ -999,67 +2340,119 @@ Maybe freedom isn&#39;t about walking away from basketball.
 Maybe it&#39;s about having the ability to enjoy life without constantly feeling obligated to something.
 ]
 
+&lt;div class=&quot;journal-nav&quot;&gt;
 [[Beyond the Jersey]]
 [[Passion]]
 [[Time]]
 [[Balance]]
-</tw-passagedata><tw-passagedata pid="19" name="Success" tags="" position="1600,350" size="100,100">SUCCESS
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="19" name="Success" tags="" position="1600,350" size="100,100">
+&lt;h1&gt;SUCCESS&lt;/h1&gt;
 
-Congratulations.
+Success.
 
-You&#39;ve accomplished something you&#39;ve worked so hard for.
+Something you&#39;ve spent so much of your life chasing.
 
-But how long do you actually allow yourself to enjoy it?
+But every time you reach a destination,
+another one seems to appear.
 
 (set: _achievement to 0)
 
+&lt;div class=&quot;trophy-scene&quot;&gt;
+
+&lt;div class=&quot;trophy-stage&quot;&gt;
+
+|trophy&gt;[&lt;svg class=&quot;journal-trophy trophy-level-0&quot; viewBox=&quot;0 0 220 240&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot;&gt;&lt;defs&gt;&lt;linearGradient id=&quot;trophyGold&quot;&gt;&lt;stop stop-color=&quot;#a98136&quot;/&gt;&lt;stop offset=&quot;.45&quot; stop-color=&quot;#e9cd87&quot;/&gt;&lt;stop offset=&quot;1&quot; stop-color=&quot;#b18b42&quot;/&gt;&lt;/linearGradient&gt;&lt;/defs&gt;&lt;path d=&quot;M53 36H19V62Q19 108 75 110M167 36H201V62Q201 108 145 110&quot; fill=&quot;none&quot; stroke=&quot;#b18b42&quot; stroke-width=&quot;12&quot;/&gt;&lt;path d=&quot;M49 18H171L160 87Q150 137 110 145Q70 137 60 87Z&quot; fill=&quot;url(#trophyGold)&quot; stroke=&quot;#9c7836&quot; stroke-width=&quot;3&quot;/&gt;&lt;path d=&quot;M100 140H120V185H100Z&quot; fill=&quot;url(#trophyGold)&quot;/&gt;&lt;path d=&quot;M76 181H144L155 205H65Z&quot; fill=&quot;url(#trophyGold)&quot;/&gt;&lt;rect x=&quot;49&quot; y=&quot;205&quot; width=&quot;122&quot; height=&quot;25&quot; rx=&quot;3&quot; fill=&quot;#263c4b&quot;/&gt;&lt;path class=&quot;trophy-star&quot; d=&quot;M110 42L120 64L144 67L126 84L130 108L110 96L90 108L94 84L76 67L100 64Z&quot; fill=&quot;#f7e5b2&quot;/&gt;&lt;/svg&gt;]
+
+&lt;/div&gt;
+
+&lt;div class=&quot;trophy-caption&quot;&gt;
+When is enough finally enough?
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;div class=&quot;achievement-counter&quot;&gt;
 |progress&gt;[ACHIEVEMENTS: 0 / 1]
+&lt;/div&gt;
+
+|goals&gt;[
 
 (link-replace: &quot;Earn a scholarship.&quot;)[
-(set: _achievement to _achievement + 1)
+(set: _achievement to 1)
 (replace: ?progress)[ACHIEVEMENTS: 1 / 2]
+(enchant: ?trophy, (css: &quot;--trophy-size: 290px;&quot;))
 
-Congratulations! You made it.
+&#39;&#39;Congratulations.&#39;&#39;
+
+You earned a scholarship.
+
+But now you have to prove you deserve it.
 
 (link-replace: &quot;Earn a starting position.&quot;)[
-(set: _achievement to _achievement + 1)
+(set: _achievement to 2)
 (replace: ?progress)[ACHIEVEMENTS: 2 / 3]
+(enchant: ?trophy, (css: &quot;--trophy-size: 340px;&quot;))
 
-Congratulations! You proved yourself.
+&#39;&#39;Congratulations.&#39;&#39;
+
+You earned a starting position.
+
+But now you have to keep it.
 
 (link-replace: &quot;Win a championship.&quot;)[
-(set: _achievement to _achievement + 1)
+(set: _achievement to 3)
 (replace: ?progress)[ACHIEVEMENTS: 3 / 4]
+(enchant: ?trophy, (css: &quot;--trophy-size: 390px;&quot;))
 
-Congratulations! You accomplished your goal.
+&#39;&#39;Congratulations.&#39;&#39;
+
+You won a championship.
+
+But can you do it again?
 
 (link-replace: &quot;Become even better.&quot;)[
-(set: _achievement to _achievement + 1)
+(set: _achievement to 4)
 (replace: ?progress)[ACHIEVEMENTS: 4 / ?]
+(enchant: ?trophy, (css: &quot;--trophy-size: 450px;&quot;))
 
 There is always something else.
 
 Another goal.
 Another expectation.
-Another reason to keep going.
+Another version of yourself to become.
 
-When do you get to celebrate who you already are?
+&#39;&#39;When do you get to celebrate who you already are?&#39;&#39;
+
+&lt;span class=&quot;action-link&quot;&gt;(link-replace: &quot;Redefine success.&quot;)[
+(replace: ?progress)[YOU ARE ALREADY ENOUGH.]
+
+Maybe success isn&#39;t always about winning.
+
+Maybe it&#39;s finding joy in what you do.
+
+Growing as a person.
+
+Having peace with where you are,
+even when you know you have further to go.
+
+You are allowed to be proud of yourself
+before reaching your next destination.
+]&lt;/span&gt;
+
 ]
 ]
 ]
 ]
 
-(link-reveal: &quot;Redefine success.&quot;)[
-Maybe success isn&#39;t always about accomplishing more.
-
-Maybe it&#39;s about appreciating how far you&#39;ve already come.
 ]
 
+&lt;div class=&quot;journal-nav&quot;&gt;
 [[Expectations]]
 [[Perfection]]
 [[Sacrifice]]
 [[Joy]]
-</tw-passagedata><tw-passagedata pid="20" name="Balance" tags="" position="725,1300" size="100,100">BALANCE
+&lt;/div&gt;
+</tw-passagedata><tw-passagedata pid="20" name="Balance" tags="" position="725,1300" size="100,100">&lt;h1&gt;BALANCE&lt;/h1&gt;
 
 Maybe the goal isn&#39;t to choose between
 being an athlete and being a person.
@@ -1136,10 +2529,15 @@ There is no single path to understanding yourself.
 
 ]
 
+&lt;div class=&quot;journal-nav&quot;&gt;
 [[Rest]]
 [[Freedom]]
 [[Identity]]
-[[Passion]]</tw-passagedata><tw-passagedata pid="21" name="Injury" tags="" position="1625,750" size="100,100">INJURY
+[[Passion]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="21" name="Injury" tags="" position="1625,750" size="100,100">&lt;h1&gt;INJURY&lt;/h1&gt;
+
+&lt;img src=&quot;https://rktennn10.github.io/injury.jpeg&quot; alt=&quot;My knee after surgery&quot; width=&quot;100%&quot;&gt;
+
 
 Your mind says keep going.
 
@@ -1187,11 +2585,15 @@ Yes.
 Your identity doesn&#39;t disappear because your circumstances change.
 ]
 
+
+&lt;div class=&quot;journal-nav&quot;&gt;
 [[Rest]]
 [[Identity]]
 [[Self-Doubt]]
 [[Control]]
-[[Beyond the Jersey]]</tw-passagedata><tw-passagedata pid="22" name="The Question" tags="" position="1575,1125" size="100,100">THE QUESTION
+[[Beyond the Jersey]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="22" name="The Question" tags="" position="1575,1125" size="100,100">
+&lt;h1&gt;THE QUESTION&lt;/h1&gt;
 
 You&#39;ve explored the pressure.
 The expectations.
@@ -1225,7 +2627,7 @@ I am...
 
 (input-box: bind _answer, &quot;XXXXXXXXXXXX&quot;, 3)
 
-(link-repeat: &quot;Keep this thought.&quot;)[
+&lt;span class=&quot;action-link&quot;&gt;(link-repeat: &quot;Keep this thought.&quot;)[
 (if: _answer is &quot;&quot;)[
 (replace: ?feedback)[
 Take your time. There is no wrong answer.
@@ -1255,18 +2657,26 @@ But it is not the entirety of who you are.
 
 ]
 ]
-]
+]&lt;/span&gt;
 ]
 
 |feedback&gt;[]
 
+&lt;div class=&quot;journal-prompt&quot;&gt;
+YOUR JOURNAL ISN&#39;T FINISHED.
+&lt;/div&gt;
+
+&lt;div class=&quot;journal-nav&quot;&gt;
 [[I&#39;m still discovering who I am.-&gt;Identity]]
-
 [[I want to remember why I started.-&gt;Passion]]
-
 [[I&#39;m learning to be both.-&gt;Balance]]
+[[There is more to explore.-&gt;Start]]
+&lt;/div&gt;
 
-[[There is more to explore.-&gt;Start]]</tw-passagedata><tw-passagedata pid="23" name="Startup" tags="startup" position="1850,700" size="100,100">(set: $pressure to 0)
+&lt;div class=&quot;journal-footnote&quot;&gt;
+Some questions take a lifetime to answer.
+&lt;/div&gt;
+</tw-passagedata><tw-passagedata pid="23" name="Startup" tags="startup" position="1850,700" size="100,100">(set: $pressure to 0)
 (set: $connection to 0)
 (set: $visitedThemes to (a:))
 (set: $reflection to &quot;&quot;)</tw-passagedata></tw-storydata>

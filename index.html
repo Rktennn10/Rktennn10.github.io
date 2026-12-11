@@ -10,13 +10,7 @@
 <body>
 <tw-story><noscript><tw-noscript>JavaScript needs to be enabled to play More Than The Game.</tw-noscript></noscript></tw-story>
 <tw-storydata name="More Than The Game" startnode="1" creator="Twine" creator-version="2.12.1" format="Harlowe" format-version="3.3.9" ifid="A39BCE5B-A509-4390-89F4-9413C9FAFCC4" options="" tags="" zoom="0.6" hidden><style role="stylesheet" id="twine-user-stylesheet" type="text/twine-css">
-/* =========================================
-   MORE THAN THE GAME
-   AFTER HOURS — COMPLETE STORY STYLESHEET
-   ========================================= */
-
-
-/* 01 — COLOR PALETTE */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap');
 
 :root {
     --paper: #191918;
@@ -1285,6 +1279,65 @@ tw-sidebar {
 @media (prefers-reduced-motion: reduce) {
     .pressure-voice {
         animation: none;
+    }
+}
+
+
+/* AFTER HOURS — TYPOGRAPHY */
+
+tw-story {
+    font-family: "Lora", Georgia, serif;
+    font-size: 19px;
+    font-weight: 400;
+    line-height: 1.85;
+}
+
+h1, h2, h3 {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-weight: 600;
+    letter-spacing: 2px;
+}
+
+h1 {
+    font-size: 52px;
+}
+
+.journal-nav tw-link {
+    font-family: "Lora", Georgia, serif;
+    font-size: 17px;
+    font-weight: 400;
+}
+
+tw-link {
+    font-weight: 500;
+}
+
+.journal-footnote,
+.jersey-caption,
+.clock-caption,
+.phone-caption,
+.glass-caption,
+.trophy-caption {
+    font-family: "Lora", Georgia, serif;
+    font-style: italic;
+    font-weight: 400;
+}
+
+textarea, input {
+    font-family: "Lora", Georgia, serif;
+}
+
+@media (max-width: 600px) {
+    tw-story {
+        font-size: 16px;
+    }
+
+    h1 {
+        font-size: 36px;
+    }
+
+    .journal-nav tw-link {
+        font-size: 16px;
     }
 }
 </style><script role="script" id="twine-user-script" type="text/twine-javascript"></script><tw-tag name="Startup" color="orange"></tw-tag><tw-tag name="startup" color="yellow"></tw-tag><tw-passagedata pid="1" name="Start" tags="" position="750,525" size="100,100">(set: $pressure to 0)
@@ -2867,83 +2920,78 @@ before reaching your next destination.
 [[Sacrifice]]
 [[Joy]]
 &lt;/div&gt;
-</tw-passagedata><tw-passagedata pid="20" name="Balance" tags="" position="725,1300" size="100,100">&lt;h1&gt;BALANCE&lt;/h1&gt;
+</tw-passagedata><tw-passagedata pid="20" name="Balance" tags="" position="725,1300" size="100,100">
+&lt;h1&gt;BALANCE&lt;/h1&gt;
 
-Maybe the goal isn&#39;t to choose between
+Maybe balance isn&#39;t about choosing between
 being an athlete and being a person.
 
 Maybe it&#39;s learning how to be both.
 
+&#39;&#39;THE WEIGHT&#39;&#39;
+
 (if: $pressure &gt;= 1)[
-&#39;&#39;THE WEIGHT&#39;&#39;
+You&#39;ve acknowledged the pressure that comes
+with pursuing something you love.
 
-You&#39;ve experienced the pressure of expectations.
-
-You understand how heavy the game can become.
+You don&#39;t have to carry all of it alone.
 ](else:)[
-&#39;&#39;THE WEIGHT&#39;&#39;
-
-There are still parts of the athlete experience
-you haven&#39;t explored.
-
-[[Explore the weight.-&gt;Pressure]]
+There are still expectations you&#39;re learning
+how to carry without losing yourself.
 ]
 
-(if: $visitedThemes contains &quot;Beyond the Jersey&quot;)[
 &#39;&#39;THE PERSON&#39;&#39;
 
+(if: $visitedThemes contains &quot;Beyond the Jersey&quot;)[
 You&#39;ve recognized that your identity
 extends beyond your performance.
 ](else:)[
-&#39;&#39;THE PERSON&#39;&#39;
-
-There is more to discover about who you are.
-
-[[Explore your identity.-&gt;Beyond the Jersey]]
+There are parts of yourself that exist
+beyond the court, waiting to be discovered.
 ]
 
+&#39;&#39;THE LOVE&#39;&#39;
+
 (if: $visitedThemes contains &quot;Joy&quot;)[
-&#39;&#39;THE LOVE&#39;&#39;
-
-You&#39;ve recognized the beauty in the little things.
+You&#39;ve rediscovered the little moments
+that make the game worth playing.
 ](else:)[
-&#39;&#39;THE LOVE&#39;&#39;
-
-There are still moments worth appreciating.
-
-[[Rediscover the little things.-&gt;Joy]]
+Even on the difficult days,
+there are still moments worth appreciating.
 ]
 
 (if: $pressure &gt;= 1 and $connection &gt;= 2)[
 
+(after: 2s)[
 &#39;&#39;BALANCE FOUND.&#39;&#39;
+]
 
-The pressure is real.
-The sacrifices are real.
-The love is real.
-
-None of these experiences cancel out the others.
-
+(after: 4s)[
 You don&#39;t have to hate the game
 to acknowledge how difficult it can be.
+]
 
+(after: 6s)[
 And you don&#39;t have to lose yourself
 to prove how much you love it.
+]
 
-(after: 3s)[
-[[There is one more question...-&gt;The Question]]
+(after: 9s)[
+&lt;span class=&quot;action-link&quot;&gt;
+[[There is one more question worth asking.-&gt;The Question]]
+&lt;/span&gt;
 ]
 
 ](else:)[
 
-Balance takes perspective.
+Balance doesn&#39;t happen all at once.
 
-Keep exploring.
+Some parts of yourself are still waiting
+to be understood.
 
-There is no single path to understanding yourself.
+And that&#39;s okay.
 
 ]
-
 
 &lt;div class=&quot;journal-prompt&quot;&gt;
 HOW CAN I MAKE ROOM FOR BOTH?
@@ -2962,7 +3010,8 @@ HOW CAN I MAKE ROOM FOR BOTH?
 &lt;div class=&quot;journal-footnote&quot;&gt;
 You don&#39;t have to choose between loving the game
 and loving the person you are becoming.
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="21" name="Injury" tags="" position="1625,750" size="100,100">&lt;h1&gt;INJURY&lt;/h1&gt;
+&lt;/div&gt;
+</tw-passagedata><tw-passagedata pid="21" name="Injury" tags="" position="1625,750" size="100,100">&lt;h1&gt;INJURY&lt;/h1&gt;
 
 &lt;img src=&quot;https://rktennn10.github.io/injury.jpeg&quot; alt=&quot;My knee after surgery&quot; width=&quot;100%&quot;&gt;
 
